@@ -121,6 +121,8 @@ nav a { padding: .7rem .8rem; font-weight: 600; }
 .pictures { grid-column: 2; grid-row: 1 / 9; align-self: start; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 1.2rem; list-style: none; margin: 0; padding: 0; }
 .pictures button { display: grid; gap: .45rem; width: 100%; padding: 0; background: none; color: inherit; font-size: 1.0625rem; justify-items: center; }
 .pictures button:hover { background: none; text-decoration: underline; text-underline-offset: .2em; }
+/* Far from the screen, their shadows are not even worked out. */
+.pictures { content-visibility: auto; contain-intrinsic-size: auto 1100px; }
 .pictures svg { width: 100%; height: auto; filter: drop-shadow(5px 7px 3px rgb(0 0 0 / .26)); }
 
 table { border-collapse: collapse; width: 100%; max-width: 62rem; margin-top: .9rem; }
