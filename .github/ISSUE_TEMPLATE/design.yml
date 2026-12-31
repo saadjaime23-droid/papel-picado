@@ -1,0 +1,9 @@
+name: Suggest a design
+description: A figure, a letter or an edge that is missing
+body:
+  - type: textarea
+    attributes:
+      label: What would you like to see hanging?
+      description: Tell us where it comes from. If you can draw it, CONTRIBUTING.md explains how.
+    validations:
+      required: true

@@ -1,0 +1,13 @@
+name: Something looks wrong
+description: The paper, the shadow, a letter or the cutting table
+body:
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: A screenshot says a lot. If it is about a sheet you cut, paste its link.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Browser and device
+      placeholder: Safari on an iPhone 15
