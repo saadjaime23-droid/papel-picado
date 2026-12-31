@@ -20,7 +20,7 @@ const options = {
   chromium: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] },
   firefox: { firefoxUserPrefs: { 'webgl.force-enabled': true, 'webgl.disabled': false } },
 }[name];
-const browser = await playwright[name].launch(options);
+const browser = await playwright[name].launch({ ...options, ...(process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH } : {}) });
 
 for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['phone', { width: 390, height: 844 }]]) {
   const page = await browser.newPage({ viewport });
@@ -30,7 +30,7 @@ for (const [device, viewport] of [['desktop', { width: 1280, height: 800 }], ['p
   await page.goto(address);
   await page.waitForTimeout(1500);
   const webgl = await page.evaluate(() => Boolean(document.createElement('canvas').getContext('webgl2')));
-  console.log(`${name} ${await browser.version()} ${device}: WebGL 2 ${webgl ? 'yes' : 'no'}`);
+  console.log(`${name} ${browser.version()} ${device}: WebGL 2 ${webgl ? 'yes' : 'no'}`);
 
   // The banner has many colours, and the wall behind it has one. Counting colours tells if something was drawn.
   const colours = async (selector) => {
