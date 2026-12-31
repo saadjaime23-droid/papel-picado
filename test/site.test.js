@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { pathToFileURL } from 'node:url';
+import * as everything from '../src/index.js';
 import { library, site } from '../scripts/build.js';
 import { en, es } from '../web/text.js';
 import { plan } from '../src/element.js';
@@ -44,4 +45,9 @@ test('text becomes letters, and what has no letter becomes a picture', () => {
   assert.deepEqual(lines, [['=A', '=Ñ', '=O', null, '=2', '=7'], ['=♥', null]]);
   assert.deepEqual(names, ['sol']);
   assert.equal(plan({ colors: 'rgb(1, 2, 3), gold' }).dyes.length, 2);
+});
+
+test('the type declarations name everything the library exports', () => {
+  const written = fs.readFileSync(new URL('../src/types.d.ts', import.meta.url), 'utf8');
+  for (const name of Object.keys(everything)) assert.match(written, new RegExp(`export (function|const|class) ${name}\\b`), `${name} has no type`);
 });
