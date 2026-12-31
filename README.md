@@ -85,6 +85,10 @@ The tests check, among other things, that no design or letter has a loose piece,
 
 Papel picado is a living craft. San Salvador Huixcolotla, in Puebla, is considered its birthplace: families there cut 40 or 50 sheets of tissue paper at a time with a hammer and small chisels called *fierritos*, and in 1998 the state declared it [part of its cultural heritage](https://en.wikipedia.org/wiki/Papel_picado). This project is a homage, not a substitute. For a party, buy it from the people who make it by hand.
 
+## From the same street
+
+[alebrijes](https://github.com/saadjaime23-droid/alebrijes), a creature for each name · [rotulista](https://github.com/saadjaime23-droid/rotulista), hand-painted signs that paint themselves · [azulejos](https://github.com/saadjaime23-droid/azulejos), a wall of Mexican tile for each name
+
 ## Help
 
 A new design, a better letter or a bug report are very welcome: [CONTRIBUTING.md](CONTRIBUTING.md) explains how to draw a figure in a few lines.

@@ -85,6 +85,10 @@ Las pruebas revisan, entre otras cosas, que ningún diseño ni letra tenga un pe
 
 El papel picado es un oficio vivo. San Salvador Huixcolotla, en Puebla, es considerado su cuna: ahí las familias pican 40 o 50 hojas de papel de China a la vez con martillo y unos cinceles pequeños llamados *fierritos*, y en 1998 el estado lo declaró [parte de su patrimonio cultural](https://es.wikipedia.org/wiki/Papel_picado). Este proyecto es un homenaje, no un sustituto. Para una fiesta, cómpraselo a quienes lo hacen a mano.
 
+## De la misma calle
+
+[alebrijes](https://github.com/saadjaime23-droid/alebrijes), una criatura para cada nombre · [rotulista](https://github.com/saadjaime23-droid/rotulista), rótulos a mano que se pintan solos · [azulejos](https://github.com/saadjaime23-droid/azulejos), una pared de azulejo mexicano para cada nombre
+
 ## Ayuda
 
 Un diseño nuevo, una letra mejor o el aviso de un error son muy bienvenidos: [CONTRIBUTING.md](CONTRIBUTING.md) explica cómo dibujar una figura en pocas líneas.
