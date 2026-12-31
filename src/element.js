@@ -236,17 +236,22 @@ export class PapelPicado extends Base {
     const canvas = this.#canvas.cloneNode();
     this.#canvas.replaceWith(canvas);
     this.#canvas = canvas;
-    canvas.width = width; canvas.height = height;
+    const ratio = Math.min(2, devicePixelRatio || 1);
+    canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
     const context = canvas.getContext('2d');
+    context.scale(ratio, ratio);
     const banner = new Banner(lines, flags);
-    for (const line of lines) {
+    for (const line of banner.lines) {
       context.beginPath();
       for (let s = 0; s <= 40; s++) context.lineTo(...banner.at(line, s / 40).slice(0, 2));
-      context.strokeStyle = '#d9d2c5'; context.lineWidth = 2; context.stroke();
+      context.strokeStyle = this.getAttribute('thread') || '#f4efe6'; context.lineWidth = 2; context.stroke();
     }
+    const papers = sheets.map(sheetFor);
+    const dark = number(this.getAttribute('shadow'), 0.34, 0, 1);
     for (const flag of flags) {
-      const [x, y] = banner.at(lines[flag.line], flag.u);
-      context.drawImage(picture(sheetFor(sheets[flag.sheet]), flag.color), x - flag.width / 2, y, flag.width, flag.height);
+      const [x, y] = banner.at(banner.lines[flag.line], flag.u);
+      Object.assign(context, { shadowColor: `rgb(0 0 0 / ${dark})`, shadowBlur: flag.width * 0.05 * ratio, shadowOffsetX: flag.width * 0.14 * ratio, shadowOffsetY: flag.width * 0.17 * ratio });
+      context.drawImage(picture(papers[flag.sheet], flag.color), x - flag.width / 2, y, flag.width, flag.height);
     }
   }
 }
